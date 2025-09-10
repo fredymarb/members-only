@@ -1,0 +1,15 @@
+<h1>New Post</h1>
+<p><%= current_user.email %></p>
+
+<%= form_with model: @post do |form| %>
+  <%= content_tag :label, :author %>
+  <%= form.text_field :author %><br>
+
+  <%= content_tag :label, :title %>
+  <%= form.text_field :title %><br>
+
+  <%= content_tag :label, :body %>
+  <%= form.text_area :body %><br>
+
+  <%= form.submit %>
+<% end %>
