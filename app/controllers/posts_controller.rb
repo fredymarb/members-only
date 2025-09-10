@@ -1,17 +1,18 @@
 class PostsController < ApplicationController
+  before_action :authenticate_user!, only: [ :new, :create ]
   def new
     @post = Post.new
   end
 
   def create
-    @post = Post.new(post_params)
+    @post = current_user.posts.build(post_params)
 
     if @post.save
-      flash[:success] = "Post created successfully"
+      flash[:success] = "Post created successfully."
       redirect_to posts_path
     else
       flash.now[:error] = "Failed to create post!"
-      render new_post_path
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -22,6 +23,6 @@ class PostsController < ApplicationController
   private
 
   def post_params
-    params.expect(post: [ :title, :body ])
+    params.expect(post: [ :title, :body, :author ])
   end
 end
