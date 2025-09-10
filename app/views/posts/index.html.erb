@@ -1,0 +1,18 @@
+<h1>All Posts</h1>
+
+<% @posts.each do |post| %>
+  <%= content_tag :div, post.title %>
+  <%= content_tag :div, post.body %>
+
+  <% if user_signed_in? %>
+    <%= content_tag :div, post.author %>
+  <% end %>
+<% end %>
+
+<div>
+  <% if user_signed_in? %>
+    <%= link_to "Log out", destroy_user_session_path, data: {"turbo-method": :delete} %><br>
+  <% else %>
+    <%= link_to "Log In", new_user_session_path %><br>
+  <% end%>
+</div>
