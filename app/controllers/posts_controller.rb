@@ -9,7 +9,7 @@ class PostsController < ApplicationController
 
     if @post.save
       flash[:success] = "Post created successfully."
-      redirect_to posts_path
+      redirect_to root_path
     else
       flash.now[:error] = "Failed to create post!"
       render :new, status: :unprocessable_content
